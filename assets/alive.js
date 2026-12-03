@@ -115,12 +115,6 @@
       vio.observe(card);
     }
     if (reduced) return;
-    if (finePointer) {
-      card.addEventListener('pointerenter', function () {
-        if (v.paused) { var p = v.play(); if (p) p.catch(function () {}); }
-      });
-      card.addEventListener('pointerleave', function () { if (!v.paused) v.pause(); });
-    }
     /* touch: a tap on the card body (never on a link, never on the video's
        own controls) toggles the rise; links stay exactly as they were */
     card.addEventListener('click', function (e) {
@@ -131,18 +125,20 @@
     });
   });
 
-  /* ---------- rise shelf snap gallery: snapped card plays (mobile) ----- */
-  if (!reduced && document.documentElement.classList.contains('rise-page') &&
-      window.matchMedia('(max-width: 700px)').matches && hasIO) {
-    var snapIO = new IntersectionObserver(function (entries) {
+  /* ---------- rise shelf: the live plays in view (Q's order 2026-12-03) --
+     Every rise film actively plays while its card is on screen — beside its
+     pencil page where the pair is built — and rests when it scrolls away.
+     All pages, all devices; reduced-motion visitors keep manual control. */
+  if (!reduced && hasIO) {
+    var playIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var v = e.target.querySelector('video');
         if (!v) return;
         if (e.isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); }
         else if (!v.paused) v.pause();
       });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('.rise-page .rise-card').forEach(function (c) { snapIO.observe(c); });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('.rise-card').forEach(function (c) { playIO.observe(c); });
   }
 
   /* ---------- card tilt (desktop pointers only, ~6 degrees max) ---------- */
