@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Your Account · QOrigin Studios</title>
+<meta name="description" content="Your Q Origin account — profile, Founding Gold badge, and your place in the universe." />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+:root{color-scheme:light dark;--bg:#0c1012;--ink:#f4f6f4;--muted:#aeb8b3;--gold:#edc44f;--blue:#26a7ec;--electric:#58c7ff;--black:#050708;--line:#384449}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.55}
+.wrap{width:min(520px,calc(100% - 40px));margin:auto}
+main{min-height:100svh;display:flex;align-items:center;padding:56px 0 40px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--electric);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
+.kicker:before{content:"";width:42px;height:3px;background:var(--gold)}
+h1{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:-.035em;font-size:clamp(2.4rem,9vw,3.8rem);margin:0 0 8px}
+h1 span{color:var(--gold)}
+.lede{color:#ced7d2;margin:14px 0 28px}
+form{display:grid;gap:14px}
+label{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:grid;gap:7px}
+input{background:#10181c;border:1px solid var(--line);color:var(--ink);min-height:52px;padding:12px 14px;font:inherit;width:100%}
+input:focus{outline:2px solid var(--electric);outline-offset:1px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 18px;background:var(--gold);color:#141300;font-weight:800;font-size:1.05rem;border:0;cursor:pointer;width:100%;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn:hover{filter:brightness(1.08)}
+.status{margin:6px 0 0;min-height:1.5em;font-weight:600}
+.status.ok{color:var(--gold)}.status.err{color:var(--electric)}
+.quiet{display:block;text-align:center;margin-top:22px;color:var(--muted);text-decoration:none;font-weight:700}
+.quiet:hover{color:var(--electric)}
+.card{border:1px solid var(--line);background:#10181c;padding:26px;text-align:center}
+.avatar{width:92px;height:92px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;margin:0 auto 14px;font-family:'Archivo Black';font-size:2rem;color:var(--gold);background:#0a0e10}
+.badge{display:inline-block;margin-top:10px;padding:7px 12px;border:1px solid var(--gold);color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.hidden{display:none}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.82rem;text-align:center}
+footer strong{color:var(--ink)}
+</style>
+<link rel="stylesheet" href="assets/alive.css" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+<p class="kicker">Q Origin Social · Account</p>
+
+<section id="signed-out">
+<h1>Welcome <span>back</span></h1>
+<p class="lede">Sign in to your Q Origin account.</p>
+<form id="signin-form">
+<label>Email<input id="email" type="email" autocomplete="email" required /></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" /></label>
+<button class="btn" type="submit">Sign in →</button>
+<button class="btn ghost" type="button" id="magic">Email me a sign-in link instead</button>
+<p class="status" id="status" role="status"></p>
+</form>
+<a class="quiet" href="signup.html">New here? Create your free account →</a>
+</section>
+
+<section id="signed-in" class="hidden">
+<h1>Your <span>profile</span></h1>
+<div class="card">
+<div class="avatar" id="avatar">Q</div>
+<h2 id="p-name" style="font-family:'Archivo Black';text-transform:uppercase;margin:0"></h2>
+<p id="p-user" style="color:var(--muted);margin:4px 0 0"></p>
+<span class="badge hidden" id="p-badge">★ Founding Gold</span>
+</div>
+<form id="edit-form" style="margin-top:22px">
+<label>Display name<input id="edit-name" type="text" maxlength="40" /></label>
+<button class="btn" type="submit">Save changes</button>
+<button class="btn ghost" type="button" id="signout">Sign out</button>
+<p class="status" id="status2" role="status"></p>
+</form>
+<a class="quiet" href="hub.html">Back to the universe →</a>
+</section>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>QOrigin Studios</strong> · Original artwork, stories &amp; creative direction by Que · All rights reserved</div></footer>
+<script>
+// Q Origin Social config — filled in when the Supabase project goes live.
+const SUPABASE_URL = "PASTE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_ANON_KEY";
+const live = SUPABASE_URL.startsWith('https://');
+const statusEl = document.getElementById('status');
+const status2 = document.getElementById('status2');
+let sb = null;
+if (live) { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+else { statusEl.textContent = "Accounts open very soon — the doors are being fitted now."; }
+
+async function showProfile() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return;
+  const { data: profile } = await sb.from('profiles').select('*').eq('id', user.id).single();
+  document.getElementById('signed-out').classList.add('hidden');
+  document.getElementById('signed-in').classList.remove('hidden');
+  const name = (profile && profile.display_name) || (user.user_metadata && user.user_metadata.display_name) || 'Fan';
+  document.getElementById('p-name').textContent = name;
+  document.getElementById('avatar').textContent = name.trim().charAt(0).toUpperCase() || 'Q';
+  document.getElementById('p-user').textContent = profile ? '@' + profile.username : user.email;
+  document.getElementById('edit-name').value = name;
+  if (profile && profile.is_founding_gold) document.getElementById('p-badge').classList.remove('hidden');
+}
+
+document.getElementById('signin-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!live) return;
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  statusEl.className = 'status'; statusEl.textContent = "Signing you in…";
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { statusEl.className = 'status err'; statusEl.textContent = error.message; return; }
+  statusEl.textContent = ""; showProfile();
+});
+document.getElementById('magic').addEventListener('click', async () => {
+  if (!live) return;
+  const email = document.getElementById('email').value.trim();
+  if (!email) { statusEl.className = 'status err'; statusEl.textContent = "Put your email in first, then tap the link button."; return; }
+  const { error } = await sb.auth.signInWithOtp({ email });
+  statusEl.className = 'status ' + (error ? 'err' : 'ok');
+  statusEl.textContent = error ? error.message : "Link sent — check your email.";
+});
+document.getElementById('edit-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { data: { user } } = await sb.auth.getUser();
+  const display_name = document.getElementById('edit-name').value.trim();
+  const { error } = await sb.from('profiles').update({ display_name }).eq('id', user.id);
+  status2.className = 'status ' + (error ? 'err' : 'ok');
+  status2.textContent = error ? error.message : "Saved.";
+  if (!error) showProfile();
+});
+document.getElementById('signout').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+if (live) { sb.auth.getSession().then(({ data }) => { if (data.session) showProfile(); }); }
+</script>
+</body>
+</html>

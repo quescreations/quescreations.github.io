@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Create Your Account · QOrigin Studios</title>
+<meta name="description" content="Create your free Q Origin account — your name in the universe. Profiles, first looks, and the road to Founding Gold." />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+:root{color-scheme:light dark;--bg:#0c1012;--ink:#f4f6f4;--muted:#aeb8b3;--gold:#edc44f;--blue:#26a7ec;--electric:#58c7ff;--black:#050708;--line:#384449}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.55}
+.wrap{width:min(520px,calc(100% - 40px));margin:auto}
+main{min-height:100svh;display:flex;align-items:center;padding:56px 0 40px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--electric);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
+.kicker:before{content:"";width:42px;height:3px;background:var(--gold)}
+h1{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:-.035em;font-size:clamp(2.4rem,9vw,3.8rem);margin:0}
+h1 span{color:var(--gold)}
+.lede{color:#ced7d2;margin:20px 0 28px}
+form{display:grid;gap:14px}
+label{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:grid;gap:7px}
+input{background:#10181c;border:1px solid var(--line);color:var(--ink);min-height:52px;padding:12px 14px;font:inherit;width:100%}
+input:focus{outline:2px solid var(--electric);outline-offset:1px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 18px;background:var(--gold);color:#141300;font-weight:800;font-size:1.05rem;border:0;cursor:pointer;width:100%}
+.btn:hover{filter:brightness(1.08)}
+.status{margin:6px 0 0;min-height:1.5em;font-weight:600}
+.status.ok{color:var(--gold)}.status.err{color:var(--electric)}
+.quiet{display:block;text-align:center;margin-top:22px;color:var(--muted);text-decoration:none;font-weight:700}
+.quiet:hover{color:var(--electric)}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.82rem;text-align:center}
+footer strong{color:var(--ink)}
+</style>
+<link rel="stylesheet" href="assets/alive.css" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+<p class="kicker">Q Origin Social · Join</p>
+<h1>Your name in <span>the universe</span></h1>
+<p class="lede">One free account for everything QOrigin — your profile, first looks at every drop, and the road to Founding Gold.</p>
+<form id="signup-form">
+<label>Display name<input id="display_name" type="text" autocomplete="name" maxlength="40" required /></label>
+<label>Username<input id="username" type="text" autocomplete="username" pattern="[a-z0-9_]{3,20}" title="3–20 characters: lowercase letters, numbers, underscores" required /></label>
+<label>Email<input id="email" type="email" autocomplete="email" required /></label>
+<label>Password<input id="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+<button class="btn" type="submit">Create my free account →</button>
+<p class="status" id="status" role="status"></p>
+</form>
+<a class="quiet" href="account.html">Already have an account? Sign in →</a>
+<a class="quiet" href="hub.html">Or explore the universe first →</a>
+</div>
+</main>
+<footer><div class="wrap"><strong>QOrigin Studios</strong> · Original artwork, stories &amp; creative direction by Que · All rights reserved</div></footer>
+<script>
+// Q Origin Social config — filled in when the Supabase project goes live.
+const SUPABASE_URL = "PASTE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_ANON_KEY";
+const statusEl = document.getElementById('status');
+const live = SUPABASE_URL.startsWith('https://');
+if (!live) statusEl.textContent = "Accounts open very soon — the doors are being fitted now.";
+document.getElementById('signup-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!live) { statusEl.className = 'status'; statusEl.textContent = "Accounts open very soon — the doors are being fitted now."; return; }
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const username = document.getElementById('username').value.trim().toLowerCase();
+  const display_name = document.getElementById('display_name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  statusEl.className = 'status'; statusEl.textContent = "Creating your account…";
+  const { error } = await sb.auth.signUp({ email, password, options: { data: { username, display_name } } });
+  if (error) { statusEl.className = 'status err'; statusEl.textContent = error.message; return; }
+  statusEl.className = 'status ok';
+  statusEl.textContent = "You're in the book. Check your email to confirm, then sign in.";
+});
+</script>
+</body>
+</html>
