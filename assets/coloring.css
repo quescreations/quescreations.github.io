@@ -1,0 +1,25 @@
+/* QOrigin live coloring — shared styles (grown + kids pages) */
+.coloring-wrap{width:min(860px,calc(100% - 28px));margin:auto;padding:26px 0 60px}
+.book-switch{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.book-btn{background:transparent;color:var(--muted);border:1px solid var(--line);padding:10px 16px;font-weight:800;cursor:pointer;font:inherit}
+.book-btn.active{color:#141300;background:var(--gold);border-color:var(--gold)}
+#stage{position:relative;width:100%;background:#fff;box-shadow:0 18px 55px rgba(0,0,0,.35);touch-action:manipulation}
+#stage canvas{display:block;width:100%;height:auto}
+#color-layer{position:relative}
+#line-layer{position:absolute;inset:0;mix-blend-mode:multiply;cursor:crosshair}
+#page-title{font-family:'Archivo Black';text-transform:uppercase;font-size:1.05rem;margin:18px 0 10px;color:var(--ink)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.tool-btn{flex:1;min-width:100px;min-height:50px;background:#10181c;color:var(--ink);border:1px solid var(--line);font-weight:800;cursor:pointer;font:inherit}
+.tool-btn.gold{background:var(--gold);color:#141300;border-color:var(--gold)}
+#palette{display:flex;gap:9px;flex-wrap:wrap;margin:6px 0 4px}
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.swatch.active{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
+#custom-color{width:52px;height:44px;border:1px solid var(--line);background:#10181c;padding:2px;cursor:pointer}
+#thumbs{display:flex;gap:9px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}
+.thumb{flex:0 0 auto;width:64px;padding:0;border:2px solid var(--line);background:#fff;cursor:pointer}
+.thumb img{display:block;width:100%;height:auto}
+.thumb.active{border-color:var(--gold)}
+.pager{display:flex;gap:10px;margin-top:8px}
+.kids .swatch{width:56px;height:56px}
+.kids .tool-btn{min-height:60px;font-size:1.05rem}
+.kids .thumb{width:80px}

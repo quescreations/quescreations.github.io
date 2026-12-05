@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Kids Coloring · The Boy Crew · QOrigin Studios</title>
+<meta name="description" content="The Boy Crew coloring book, live — tap a color, tap a part of the picture, and watch it fill. Save your masterpiece!" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+:root{color-scheme:light dark;--bg:#0c1012;--ink:#f4f6f4;--muted:#aeb8b3;--gold:#edc44f;--blue:#26a7ec;--electric:#58c7ff;--black:#050708;--line:#384449}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.55}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.topbar a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.86rem}
+.topbar a:hover{color:var(--electric)}
+.topbar strong{font-family:'Archivo Black';text-transform:uppercase;letter-spacing:.02em}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--electric);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:26px 0 12px}
+.kicker:before{content:"";width:42px;height:3px;background:var(--gold)}
+h1{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:-.035em;font-size:clamp(2.4rem,8vw,4.2rem);margin:0}
+h1 span{color:var(--gold)}
+.lede{color:#ced7d2;margin:16px 0 24px;max-width:600px;font-size:1.08rem}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.82rem;text-align:center}
+footer strong{color:var(--ink)}
+</style>
+<link rel="stylesheet" href="assets/alive.css" />
+<link rel="stylesheet" href="assets/coloring.css" />
+</head>
+<body class="kids">
+<div class="topbar"><strong>The Boy Crew</strong><a href="index.html#universe">← Back to the Kids Corner</a></div>
+<div class="coloring-wrap">
+<p class="kicker">The Boy Crew Coloring Book · Live</p>
+<h1>Color the <span>Crew</span></h1>
+<p class="lede">Pick a color, tap part of the picture, and watch it fill. Made a masterpiece? Save it and show your family!</p>
+<div class="book-switch" id="book-switch"></div>
+<div id="stage"><canvas id="color-layer"></canvas><canvas id="line-layer"></canvas></div>
+<p id="page-title"></p>
+<div id="palette"></div>
+<div class="toolbar">
+<button class="tool-btn" id="undo" type="button">↩ Undo</button>
+<button class="tool-btn" id="reset" type="button">Start over</button>
+<label class="tool-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">More colors <input id="custom-color" type="color" value="#edc44f" /></label>
+<button class="tool-btn gold" id="save" type="button">Save my picture</button>
+</div>
+<div class="pager">
+<button class="tool-btn" id="prev" type="button">← Back</button>
+<button class="tool-btn" id="next" type="button">Next →</button>
+</div>
+<div id="thumbs"></div>
+</div>
+<footer><strong>QOrigin Studios</strong> · The Boy Crew — drawn by Que and his boys</footer>
+<script>
+window.COLORING_CONFIG = {
+  palette: ['#edc44f','#ff5252','#ff9800','#ffee58','#69f0ae','#40c4ff','#7c4dff','#ff4081','#8d5524','#f1c27d','#ffffff','#111111','#00bcd4','#9ccc65','#ba68c8','#ff7043'],
+  books: [
+    { id: 'book2', name: 'The Boy Crew Vol. 1', pages: [
+      'The Boy Crew on the Street',"The Bean — JR's Hero",'Bean Basketball','Bean and the Giant Pencil','Bean and Friends at the Playground',"JR's Bean","TMAC's Loops and Waves",'Loop-Wave Sea Creatures','The Wave Maze','Ghost — The Happy Creature','The Chibi Imp','JR Wings','The Big Sneaker',"The Creator's Hand",'Spider on the Web','Two Hearts — JR & TMAC'
+    ].map(function (t, i) { return { title: t, file: 'book2-' + String(i + 1).padStart(2, '0') + '.png' }; }) }
+  ]
+};
+</script>
+<script src="assets/coloring.js"></script>
+</body>
+</html>

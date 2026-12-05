@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Color It Live · QOrigin Studios</title>
+<meta name="description" content="Color Q's own pages live — the AfroAnime and Versus Fight coloring books as tap-to-fill pages. Pick a color, tap a region, save your finished piece." />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+:root{color-scheme:light dark;--bg:#0c1012;--ink:#f4f6f4;--muted:#aeb8b3;--gold:#edc44f;--blue:#26a7ec;--electric:#58c7ff;--black:#050708;--line:#384449}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.55}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.topbar a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.86rem}
+.topbar a:hover{color:var(--electric)}
+.topbar strong{font-family:'Archivo Black';text-transform:uppercase;letter-spacing:.02em}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--electric);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:26px 0 12px}
+.kicker:before{content:"";width:42px;height:3px;background:var(--gold)}
+h1{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:-.035em;font-size:clamp(2.4rem,8vw,4.2rem);margin:0}
+h1 span{color:var(--gold)}
+.lede{color:#ced7d2;margin:16px 0 24px;max-width:600px}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.82rem;text-align:center}
+footer strong{color:var(--ink)}
+</style>
+<link rel="stylesheet" href="assets/alive.css" />
+<link rel="stylesheet" href="assets/coloring.css" />
+</head>
+<body>
+<div class="topbar"><strong>QOrigin Studios</strong><a href="hub.html">← Back to the Zones</a></div>
+<div class="coloring-wrap">
+<p class="kicker">The Coloring Books · Live</p>
+<h1>Color it <span>live</span></h1>
+<p class="lede">Q's own pages from the coloring books — pick a color, tap a region to fill it, and save your finished piece. Every line started as his pencil.</p>
+<div class="book-switch" id="book-switch"></div>
+<div id="stage"><canvas id="color-layer"></canvas><canvas id="line-layer"></canvas></div>
+<p id="page-title"></p>
+<div id="palette"></div>
+<div class="toolbar">
+<button class="tool-btn" id="undo" type="button">↩ Undo</button>
+<button class="tool-btn" id="reset" type="button">Start over</button>
+<label class="tool-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">Custom <input id="custom-color" type="color" value="#edc44f" /></label>
+<button class="tool-btn gold" id="save" type="button">Save / Share</button>
+</div>
+<div class="pager">
+<button class="tool-btn" id="prev" type="button">← Prev page</button>
+<button class="tool-btn" id="next" type="button">Next page →</button>
+</div>
+<div id="thumbs"></div>
+</div>
+<footer><strong>QOrigin Studios</strong> · Original artwork by Que · Color it, share it, tag @xtc_que</footer>
+<script>
+window.COLORING_CONFIG = {
+  palette: ['#edc44f','#39b8ff','#0b3d91','#111111','#ffffff','#8d5524','#c68642','#f1c27d','#7a1f1f','#c0392b','#e67e22','#f39c12','#27ae60','#16a085','#8e44ad','#d63384','#5d6d7e','#95a5a6','#6e2c00','#1a5276','#641e16','#784212','#145a32','#4a235a'],
+  books: [
+    { id: 'book1', name: 'AfroAnime Vol. 1', pages: [
+      ['Saiyan Q'],['The Artist'],['Sage Que'],['Young Que + Due'],['Quavaris'],['Vex — The Boxer'],['Balogun'],['The Twins'],['Breezy'],['Jingle Bandsz'],['Midas — Chibi Imp'],['Veiled Spirit'],['Irawo — Tiger Studies'],['Howling Wolf'],['All Seeing'],['Moonglide'],['Tag'],['Three Skulls'],['Risk Taker'],['Ashe — Flame Spirit'],['SONDER — Lilies'],['Ghost — Chibi Sketch']
+    ].map(function (t, i) { return { title: t[0], file: 'book1-' + String(i + 1).padStart(2, '0') + '.png' }; }) },
+    { id: 'book3', name: 'Versus Fight Vol. 1', pages: [
+      'Sol vs Onyx · 1','Sol vs Onyx · 2','Karat vs Ogun · 1','Karat vs Ogun · 2','Ogun vs Onyx · 1','Ogun vs Onyx · 2','Onyx vs Hangman Hush · 1','Onyx vs Hangman Hush · 2','Karat vs Shango · 1','Karat vs Shango · 2','Ogun vs Red','Oya vs Wisp','Kyro vs Volt · 1','Kyro vs Volt · 2','Vex vs Big Eli · 1','Vex vs Big Eli · 2','Korv vs Balogun · 1','Korv vs Balogun · 2','The Artist vs Goku','The Artist vs Vegeta','Final Form Que vs Vegeta · 1','Final Form Que vs Vegeta · 2','Torque vs Inosuke','Tanjiro + Rengoku vs Hibana Que'
+    ].map(function (t, i) { return { title: t, file: 'book3-' + String(i + 1).padStart(2, '0') + '.png' }; }) }
+  ]
+};
+</script>
+<script src="assets/coloring.js"></script>
+</body>
+</html>
