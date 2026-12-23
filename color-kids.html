@@ -22,16 +22,19 @@ h1 span{color:var(--gold)}
 .lede{color:#ced7d2;margin:16px 0 24px;max-width:600px;font-size:1.08rem}
 footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.82rem;text-align:center}
 footer strong{color:var(--ink)}
+.playroom-btn{display:flex;align-items:center;justify-content:center;min-height:58px;margin:20px 0 6px;padding:12px 18px;background:var(--gold);color:#141300;font-weight:800;font-size:1.06rem;text-decoration:none;border-radius:14px;text-align:center}
+.playroom-btn:hover{background:#ffd95e}
 </style>
-<link rel="stylesheet" href="assets/alive.css" />
+<link rel="stylesheet" href="assets/live.css" />
 <link rel="stylesheet" href="assets/coloring.css" />
 </head>
 <body class="kids">
-<div class="topbar"><strong>The Boy Crew</strong><a href="index.html#universe">← Back to the Kids Corner</a></div>
+<div class="topbar"><span class="brandmark"><img src="assets/brand/badge.webp" alt="" /><strong>The Boy Crew</strong></span><a href="index.html#universe">← Back to the Kids Corner</a></div>
 <div class="coloring-wrap">
 <p class="kicker">The Boy Crew Coloring Book · Live</p>
 <h1>Color the <span>Crew</span></h1>
 <p class="lede">Pick a color, tap part of the picture, and watch it fill. Made a masterpiece? Save it and show your family!</p>
+<div class="art-band"><img src="assets/coloring/book2/book2-01.png" alt="" /></div>
 <div class="book-switch" id="book-switch"></div>
 <div id="stage"><canvas id="color-layer"></canvas><canvas id="line-layer"></canvas></div>
 <p id="page-title"></p>
@@ -46,6 +49,7 @@ footer strong{color:var(--ink)}
 <button class="tool-btn" id="prev" type="button">← Back</button>
 <button class="tool-btn" id="next" type="button">Next →</button>
 </div>
+<a class="playroom-btn" href="https://muse.ai/s/boy-crew-playroom-ub6xuxflmxin7a/O1xgZ2q3BVkakkE_ZVvIrcNvhORHVKFAZQb_9DaYu5U" target="_blank" rel="noopener">More fun in the Boy Crew Playroom →</a>
 <div id="thumbs"></div>
 </div>
 <footer><strong>QOrigin Studios</strong> · The Boy Crew — drawn by Que and his boys</footer>

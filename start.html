@@ -15,10 +15,10 @@
 main{min-height:100svh;display:flex;align-items:center;padding:56px 0 40px}
 .kicker{display:flex;align-items:center;gap:12px;color:var(--electric);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
 .kicker:before{content:"";width:42px;height:3px;background:var(--gold)}
-h1{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:-.035em;font-size:clamp(2.9rem,11vw,5.2rem);margin:0}
+h1{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:-.035em;font-size:clamp(2.9rem,11vw,5.2rem);margin:0;text-shadow:.045em .045em 0 rgba(38,167,236,.55),0 0 44px rgba(237,196,79,.22)}
 h1 span{color:var(--gold)}
 .lede{font-size:clamp(1.02rem,2.4vw,1.22rem);color:#ced7d2;margin:24px 0 34px;max-width:560px}
-.door{display:block;text-decoration:none;border:1px solid var(--line);background:#10181c;padding:24px;margin:0 0 16px}
+.door{display:block;text-decoration:none;border:1px solid var(--line);background:rgba(16,24,28,.82);padding:24px;margin:0 0 16px}
 .door .tag{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--electric);margin:0 0 6px}
 .door h2{font-family:'Archivo Black';text-transform:uppercase;font-size:1.45rem;line-height:1.05;margin:0 0 8px;color:#fff}
 .door p{margin:0 0 18px;color:var(--muted);font-size:.96rem}
@@ -28,12 +28,14 @@ h1 span{color:var(--gold)}
 .door.gold .btn{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 .quiet{display:block;text-align:center;margin-top:26px;color:var(--muted);text-decoration:none;font-weight:700}
 .quiet:hover{color:var(--electric)}
-footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.82rem;text-align:center}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.82rem;text-align:center;position:relative}
 footer strong{color:var(--ink)}
 </style>
-<link rel="stylesheet" href="assets/alive.css" />
+<link rel="stylesheet" href="assets/live.css" />
 </head>
 <body>
+<div class="start-bg"><video autoplay muted loop playsinline preload="metadata" poster="assets/motion/gallery-commercial-poster.jpg" src="assets/motion/gallery-commercial.mp4" aria-hidden="true"></video></div>
+<div class="start-shade"></div>
 <main>
 <div class="wrap">
 <p class="kicker">QOrigin Studios · Start Here</p>
@@ -59,5 +61,6 @@ footer strong{color:var(--ink)}
 </div>
 </main>
 <footer><div class="wrap"><strong>QOrigin Studios</strong> · Original artwork, stories &amp; creative direction by Que · All rights reserved</div></footer>
+<script src="assets/live.js" defer></script>
 </body>
 </html>

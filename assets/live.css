@@ -1,0 +1,214 @@
+/* QOrigin Studios — LIVE PASS (2026-12-05 redesign, Q's ruling: "alive, not basic")
+   Replaces the Alive Pass drip layer. The drip is dead. What lives now:
+   a social-platform shell — sticky app bar, full-bleed film hero, feed rails,
+   living tiles, hype type, motion on scroll and hover. Palette comes from
+   each page's own :root — var(--gold) / var(--blue) / var(--electric) /
+   var(--black) — the site's exact values, nothing new, no red anywhere. */
+
+::selection{background:var(--gold);color:#141300}
+html{scroll-behavior:smooth}
+
+/* --- app bar: sticky, glass, brand badge + gold Join pill ---------------- */
+.site-nav{position:sticky;top:0;z-index:60;background:rgba(5,7,8,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border-bottom:1px solid rgba(237,196,79,.35);
+  box-shadow:0 1px 0 rgba(88,199,255,.18),0 10px 30px rgba(0,0,0,0);
+  transition:box-shadow .3s ease}
+.site-nav.scrolled{box-shadow:0 1px 0 rgba(88,199,255,.18),0 14px 34px rgba(0,0,0,.5)}
+.site-nav .nav-inner{display:flex;align-items:center;gap:14px}
+.site-nav .nav-inner::before{content:"";flex:0 0 auto;width:36px;height:36px;border-radius:9px;
+  background:url(brand/badge.webp) center/cover no-repeat;
+  box-shadow:0 0 0 1px rgba(237,196,79,.55),0 0 18px rgba(237,196,79,.25)}
+.site-nav .nav-links{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
+.site-nav .nav-links::-webkit-scrollbar{display:none}
+.site-nav .nav-links a{color:#f0ead2;white-space:nowrap;border-radius:999px;padding:7px 11px;transition:color .2s,background .2s}
+.site-nav .nav-links a:hover{color:var(--electric);background:rgba(88,199,255,.08)}
+.site-nav .nav-links a[href="join.html"]{background:var(--gold);color:#141300;font-weight:800;
+  padding:8px 16px;margin-left:8px;box-shadow:0 0 18px rgba(237,196,79,.35)}
+.site-nav .nav-links a[href="join.html"]:hover{background:#ffd95e;color:#141300}
+
+/* --- buttons: gold with a light sweep, ghost in electric ----------------- */
+.btn{position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;z-index:1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-18deg);transition:left .55s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(237,196,79,.28)}
+.btn:hover::after{left:130%}
+.btn.secondary:hover{box-shadow:0 10px 26px rgba(88,199,255,.22)}
+
+/* --- hero: full-bleed film, shade, hype type ------------------------------ */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
+  transform:scale(1.04);animation:liveHeroDrift 26s ease-in-out infinite alternate}
+@keyframes liveHeroDrift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.12) translateY(-1.5%)}}
+.hero-shade{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(5,7,8,.66) 0%,rgba(5,7,8,.38) 46%,rgba(5,7,8,.06) 100%),
+             linear-gradient(0deg,var(--black) 2%,transparent 40%),
+             linear-gradient(180deg,rgba(5,7,8,.28),transparent 30%)}
+.hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero-copy h1{text-shadow:.045em .045em 0 rgba(38,167,236,.55),0 0 44px rgba(237,196,79,.22)}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px}
+.hero-kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--electric);
+  box-shadow:0 0 0 0 rgba(88,199,255,.6);animation:livePulse 2s ease-out infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(88,199,255,.55)}70%{box-shadow:0 0 0 10px rgba(88,199,255,0)}100%{box-shadow:0 0 0 0 rgba(88,199,255,0)}}
+
+/* --- countdown: a live chip, not a line of text --------------------------- */
+.alive-countdown{display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(237,196,79,.5);border-radius:999px;padding:9px 16px;
+  background:rgba(5,7,8,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.alive-countdown::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);
+  animation:livePulse 1.6s ease-out infinite}
+.alive-countdown .cd-time{color:var(--gold)}
+
+/* --- ticker: the marquee never sleeps ------------------------------------- */
+.gold-ticker{background:#050708;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);
+  overflow:hidden;padding:11px 0}
+.gold-ticker-track{display:flex;width:max-content;animation:liveTicker 30s linear infinite}
+.gold-ticker:hover .gold-ticker-track{animation-play-state:paused}
+.gold-ticker-chunk{white-space:nowrap;font-family:'Archivo Black',Impact,sans-serif;
+  color:var(--gold);letter-spacing:.14em;font-size:.85rem;text-transform:uppercase}
+@keyframes liveTicker{to{transform:translateX(-50%)}}
+
+/* --- section heads: broadcast type ---------------------------------------- */
+.section-head h2{letter-spacing:-.02em}
+.section-label{position:relative}
+.section{position:relative}
+
+/* --- doors (homepage quick doors): glass, arrow slides --------------------- */
+.doors .door{transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.doors .door:hover{transform:translateY(-4px);border-color:var(--gold);
+  background:linear-gradient(180deg,rgba(237,196,79,.07),rgba(88,199,255,.04))}
+
+/* --- cards everywhere: lift, gold edge, film zoom -------------------------- */
+.rise-card,.character,.universe-card,.original-card{
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease}
+.rise-card:hover,.character:hover,.universe-card:hover,.original-card:hover{
+  transform:translateY(-5px);border-color:rgba(237,196,79,.65);
+  box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(237,196,79,.25),0 0 26px rgba(88,199,255,.12)}
+.rise-card video,.character video,.universe-card video{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rise-card:hover video,.character:hover video{transform:scale(1.03)}
+
+/* --- pencil + live pairs: the page stays still, the piece moves ------------ */
+.pair-media{overflow:hidden}
+.pair-side video{width:100%;object-fit:cover}
+.pair-tag{background:var(--gold);color:#141300;font-weight:800}
+.pair-side.pair-live .pair-tag{background:var(--electric);color:#06121c}
+.rise-card.alive-playing .pair-live{box-shadow:inset 0 0 0 2px rgba(88,199,255,.75)}
+
+/* --- feed rails: the shelf scrolls like a feed ------------------------------ */
+.rail-wrap{position:relative}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:6px 2px 18px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.feed-card{position:relative;flex:0 0 min(76vw,290px);aspect-ratio:4/5;overflow:hidden;
+  background:#0d1216;border:1px solid #2a343b;text-decoration:none;display:block}
+.feed-card video,.feed-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.feed-card:hover video,.feed-card:hover img{transform:scale(1.06)}
+.feed-card .fc-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,7,8,.88) 0%,transparent 46%)}
+.feed-card .fc-body{position:absolute;left:0;right:0;bottom:0;padding:16px}
+.feed-card .fc-kicker,.feed-card .fc-title{display:block}
+.feed-card .fc-kicker{color:var(--electric);font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.feed-card .fc-title{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;
+  color:#fff;font-size:1.25rem;line-height:1.05;margin-top:4px}
+.rail-nav{display:flex;gap:8px}
+.rail-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(237,196,79,.55);
+  background:rgba(5,7,8,.6);color:var(--gold);font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.rail-btn:hover{background:var(--gold);color:#141300;transform:translateY(-2px)}
+
+/* --- zone tiles: the hub is a wall of living doors -------------------------- */
+.zone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.zone-tile{position:relative;display:block;min-height:350px;overflow:hidden;text-decoration:none;
+  background:#0d1216;border:1px solid #2a343b;isolation:isolate;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
+.zone-tile:hover{transform:translateY(-5px);border-color:rgba(237,196,79,.65);
+  box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 26px rgba(88,199,255,.12)}
+.zone-tile .zt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.zone-tile:hover .zt-img{transform:scale(1.08)}
+.zone-tile .zt-shade{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,rgba(5,7,8,.94) 0%,rgba(5,7,8,.45) 48%,rgba(5,7,8,.08) 100%)}
+.zone-tile .zt-body{position:absolute;left:0;right:0;bottom:0;padding:22px}
+.zone-tile .zt-sub{color:var(--electric);font-size:.7rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;margin:0}
+.zone-tile .zt-name{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;
+  color:#fff;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.02;margin:6px 0 8px}
+.zone-tile .zt-hook{color:#c3cec9;margin:0 0 14px;font-size:.95rem;max-width:42ch}
+.zone-tile .zt-cta{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#141300;
+  font-weight:800;font-size:.86rem;padding:9px 15px;border-radius:999px}
+.zone-tile .zt-cta.ghost{background:transparent;color:var(--gold);border:1px solid rgba(237,196,79,.6)}
+@media(min-width:900px){.zone-tile.feature{grid-column:span 2;min-height:380px}}
+
+/* --- hub first screen: the owner's art, up top ------------------------------ */
+.hub-art-band{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.hub-art-band figure{margin:0;height:190px;overflow:hidden;position:relative;
+  border:1px solid rgba(237,196,79,.45);background:#0d1216}
+.hub-art-band img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hub-art-band figure:hover img{transform:scale(1.06)}
+@media(max-width:640px){.hub-art-band{gap:8px;margin-top:26px}.hub-art-band figure{height:112px}}
+
+/* --- join tiers -------------------------------------------------------------- */
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.tier-card{background:linear-gradient(180deg,#131b20,#0a0e11);border:1px solid #34434a;
+  padding:28px;display:flex;flex-direction:column;gap:10px;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
+.tier-card:hover{transform:translateY(-5px);border-color:rgba(237,196,79,.7);
+  box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 24px rgba(237,196,79,.14)}
+.tier-price{font-family:'Archivo Black',Impact,sans-serif;font-size:2rem;color:var(--gold);line-height:1;margin:0}
+.join-h3{font-family:'Archivo Black',Impact,sans-serif;font-size:1.8rem;text-transform:uppercase;margin:0 0 14px;color:#fff}
+
+/* --- start page: one screen, alive ------------------------------------------- */
+.start-bg{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.start-bg video{width:100%;height:100%;object-fit:cover;transform:scale(1.05);
+  animation:liveHeroDrift 30s ease-in-out infinite alternate}
+.start-shade{position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(5,7,8,.93),rgba(5,7,8,.68) 55%,rgba(5,7,8,.4)),
+             linear-gradient(0deg,rgba(5,7,8,.9),transparent 45%)}
+.door{transition:transform .25s ease,border-color .25s ease,background .25s ease;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.door:hover{transform:translateY(-4px);border-color:var(--gold);background:rgba(16,24,28,.88)}
+
+/* --- account pages: art behind glass ------------------------------------------ */
+.auth-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:url(art/blue-ascension.webp) center/cover no-repeat #050708}
+.auth-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(5,7,8,.94),rgba(5,7,8,.78) 60%,rgba(5,7,8,.6)),
+             linear-gradient(0deg,rgba(5,7,8,.92),transparent 55%)}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;outline:none;
+  box-shadow:0 0 0 3px rgba(237,196,79,.22)}
+
+/* --- coloring chrome: sticky glass bar ----------------------------------------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(5,7,8,.86);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.topbar .brandmark{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.topbar .brandmark img{width:32px;height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(237,196,79,.55)}
+.art-band{height:120px;border-radius:14px;overflow:hidden;margin:0 0 6px;position:relative}
+.art-band img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.art-band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,7,8,.35),transparent)}
+
+/* --- reveal on scroll (JS adds .rv, then .in) ----------------------------------- */
+html.live-js .rv{opacity:0;transform:translateY(26px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.live-js .rv.in{opacity:1;transform:none}
+
+footer{border-top:1px solid rgba(237,196,79,.25)}
+
+@media (prefers-reduced-motion: reduce){
+  .hero-video,.start-bg video{animation:none}
+  .gold-ticker-track{animation-duration:80s}
+  html.live-js .rv{opacity:1;transform:none;transition:none}
+}
+
+/* --- molten gold lava backdrop (Q's ruling, 2026-12-06) ------------------- */
+#lava-bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;
+  filter:blur(3px) saturate(1.3);opacity:.85}
+html{background:#050708}
+body{background:transparent}
+main,footer{position:relative;z-index:1}
+main .section.dark{background:rgba(5,7,8,.86)}
+main .commission{background:rgba(5,7,8,.88)}
+main .stats{background:rgba(21,27,30,.85)}
+main .characters{background:rgba(32,40,42,.82)}
