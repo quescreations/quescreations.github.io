@@ -152,6 +152,19 @@
    translucent glass (live.css) so the melt glows through. Pauses when the
    tab hides; reduced motion gets one still frame. */
 (function () {
+  /* skip link: keyboard + screen-reader visitors jump straight to the headline */
+  if (!document.querySelector('.skip-link')) {
+    var h1 = document.querySelector('h1');
+    if (h1) {
+      h1.setAttribute('tabindex', '-1');
+      var skip = document.createElement('a');
+      skip.className = 'skip-link';
+      skip.href = '#';
+      skip.textContent = 'Skip to content';
+      skip.addEventListener('click', function (e) { e.preventDefault(); h1.focus(); h1.scrollIntoView(); });
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+  }
   if (document.getElementById('lava-bg')) return;
   var canvas = document.createElement('canvas');
   canvas.id = 'lava-bg';
